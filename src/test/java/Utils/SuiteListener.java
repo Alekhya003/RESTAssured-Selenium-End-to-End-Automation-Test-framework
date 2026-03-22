@@ -30,23 +30,9 @@ public class SuiteListener implements ITestListener {
     public void onTestFailure(ITestResult result) {
         ITestListener.super.onTestFailure(result);
 
-        //cast Webdriver object to TakesScreenshot
-        TakesScreenshot screenshot = (TakesScreenshot) getDriver();
-
-        //Call getScreenshotAs method to create image file
-        File screenshotFile = screenshot.getScreenshotAs(OutputType.FILE);
-
-        String time = new SimpleDateFormat("dd-MM-yyyy-hh-mm-ss-aa").format(new Date());
-        String fileWithPath = "./src/test/resources/screenshots/"+ time+ ".png";
-        File DestFile = new File(fileWithPath);
-
-        try {
-            FileUtils.copyFile(screenshotFile, DestFile);
-            //FileHandler.copy(screenshotFile, DestFile); //use this if FileUtils doesn't work
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
+        String testName = result.getTestName();
+        String path = ScreenshotUtil.takeScreenshot(getDriver(),testName);
+        System.out.println("Screenshot saved at : " + path);
     }
 
     @Override
